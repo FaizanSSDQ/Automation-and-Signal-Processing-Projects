@@ -47,4 +47,4 @@ secrets.h
 # Employer work kept local only: never commit
 nrf52/BMI270_Firmware/
 nrf52/Locked_RPR_Sensor_Firmware/
-nrf52/ActualReference/
+nrf52/_private/
