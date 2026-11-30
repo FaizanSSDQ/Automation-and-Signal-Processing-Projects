@@ -1,0 +1,35 @@
+/*
+ * FieldPower hub on the nRF52840 DK.
+ *
+ * The power board (TP4586 + two load switches + INA3221) connects to the
+ * DK's Arduino header: I2C on the Arduino SDA/SCL pins, control lines on
+ * P1.01..P1.08 (Arduino D0..D7), which the DK leaves free.
+ *
+ *   P1.01  TP4586 EN       (H = boost off; see tp4586 truth table in src/power_hw.c)
+ *   P1.02  TP4586 COM
+ *   P1.03  Port A load switch enable (TPS22918 ON)
+ *   P1.04  Port B load switch enable
+ *   P1.05  INA3221 CRITICAL alert (open drain, active low)
+ *   P0.26/P0.27  I2C SDA/SCL to the INA3221 (address 0x40, A0 = GND)
+ *
+ * Author: Faizan Saleem Siddiqui (https://github.com/FaizanSSDQ)
+ */
+
+/ {
+	zephyr,user {
+		tp4586-en-gpios = <&gpio1 1 GPIO_ACTIVE_HIGH>;
+		tp4586-com-gpios = <&gpio1 2 GPIO_ACTIVE_HIGH>;
+		port-switch-gpios = <&gpio1 3 GPIO_ACTIVE_HIGH>, <&gpio1 4 GPIO_ACTIVE_HIGH>;
+		ina-alert-gpios = <&gpio1 5 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>;
+	};
+};
+
+&arduino_i2c {
+	status = "okay";
+	clock-frequency = <I2C_BITRATE_FAST>;
+
+	ina3221: ina3221@40 {
+		compatible = "ti,ina3221";
+		reg = <0x40>;
+	};
+};
