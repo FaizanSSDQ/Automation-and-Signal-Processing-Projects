@@ -34,6 +34,7 @@ in CI on every push.
 
 | Project | Highlights | Status |
 |---|---|---|
+| [FieldPower: BLE field sensor power hub](nrf52/field-sensor-power-hub) | nRF52840 + TP4586 + INA3221: two scheduled 5 V sensor ports, inrush blanking, exponential back-off, three protection layers, SoC-based load shedding, BLE GATT control; 410 host checks and a 96 h field simulator | ✅ Complete · hardware bring-up next |
 | [MotionCore: IMU for HealthBand](nrf52/motioncore-imu-healthband) | Wrist-motion engine for a health band: 1600 Hz IMU through the sensor FIFO, exact timestamps, 3D monitor, shock and free-fall detection | 🔒 Showcase · code on request |
 | [SkinSense: Optical Wear Detection](nrf52/skinsense-optical-wear-detection) | IR proximity for on-wrist detection and skin contact, BLE GATT control and streaming, hot-plug recovery, calibration | 🔒 Showcase · code on request |
 

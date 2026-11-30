@@ -18,6 +18,12 @@ nrf52/<project>/
 
 ## Projects
 
+| Project | Highlights | Status |
+|---|---|---|
+| [FieldPower: BLE field sensor power hub](field-sensor-power-hub) | nRF52840 + TP4586 + INA3221: two scheduled 5 V sensor ports, inrush blanking, exponential back-off, three protection layers, SoC-based load shedding, BLE GATT control; 410 host checks and a 96 h field simulator | ✅ Complete · hardware bring-up next |
+
+### Health band showcases
+
 Two health band projects are shown here as showcases. Their full folder structure is
 published, but every source file shows only its first and last two lines; the complete code
 is available on request. They also appear in
