@@ -30,15 +30,16 @@ in CI on every push.
 | [Periodic tasks: drift vs jitter](stm32/freertos-periodic-tasks-jitter) | NUCLEO-F103RB | vTaskDelay vs vTaskDelayUntil under interference, cycle-counter timestamps, live period histograms | ✅ Complete |
 | [Priority inversion vs inheritance](stm32/freertos-priority-inversion) | NUCLEO-F103RB | Binary semaphore vs mutex in a live low/medium/high scenario, blocking time measured per cycle | ✅ Complete |
 
-### Nordic nRF52 (Zephyr, nRF Connect SDK)
+### Nordic nRF52 / nRF54 (Zephyr, nRF Connect SDK)
 
 | Project | Highlights | Status |
 |---|---|---|
 | [FieldPower: BLE field sensor power hub](nrf52/field-sensor-power-hub) | nRF52840 + TP4586 + INA3221: two scheduled 5 V sensor ports, inrush blanking, exponential back-off, three protection layers, SoC-based load shedding, BLE GATT control; 410 host checks and a 96 h field simulator | ✅ Complete · hardware bring-up next |
 | [MotionCore: IMU for HealthBand](nrf52/motioncore-imu-healthband) | Wrist-motion engine for a health band: 1600 Hz IMU through the sensor FIFO, exact timestamps, 3D monitor, shock and free-fall detection | 🔒 Showcase · code on request |
 | [SkinSense: Optical Wear Detection](nrf52/skinsense-optical-wear-detection) | IR proximity for on-wrist detection and skin contact, BLE GATT control and streaming, hot-plug recovery, calibration | 🔒 Showcase · code on request |
+| [CellWatch: secure 4-battery monitor with on-device AI](nrf52/cellwatch-quad-battery-monitor) | nRF54LM20A + 4x MAX17262 behind a TCA9548A, BLE commands, Wi-Fi uploads to Firebase every 15 min; CRACEN/KMU identity key signs a SHA-256 hash chain of all data; per-battery AI (SOC forecast, resistance, remaining life, anomaly); Wi-Fi power cut in hardware by DPPI; 383 host checks | 🔒 Showcase · code on request |
 
-### ESP32 (Arduino core, FreeRTOS)
+### ESP32 (Arduino core and ESP-IDF, FreeRTOS)
 
 | Project | Highlights | Status |
 |---|---|---|
@@ -79,7 +80,7 @@ explanations): [elementary signals](matlab/signal-basics), [Fourier series](matl
 ## Repository layout
 ```
 stm32/    STM32CubeIDE projects (each with .ioc, Makefile, tests and docs)
-nrf52/    Nordic nRF52 projects on Zephyr / nRF Connect SDK
+nrf52/    Nordic nRF52 / nRF54 projects on Zephyr / nRF Connect SDK
 esp32/    ESP32 projects (Arduino core and ESP-IDF)
 matlab/   MATLAB projects: wireless PHY, wearable DSP, filters, Fourier (MATLAB + Octave)
 python/   Python simulations
