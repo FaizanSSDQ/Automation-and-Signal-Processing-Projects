@@ -1,0 +1,13 @@
+{
+  "rules": {
+    "cellwatch": {
+      "$device": {
+        ".read": "auth != null",
+        ".write": false,
+        "log": {
+          ".indexOn": ["t"]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,21 @@
+/*
+ * CellWatch on the nRF54LM20 DK (nrf54lm20dk/nrf54lm20a/cpuapp).
+ * All CellWatch signals sit on port P1 (peripheral power domain, GPIOTE20),
+ * clear of the DK's console (P1.16-19), LEDs (P1.22/25/27/28), buttons
+ * (P1.08/09/26) and the 32 kHz crystal (P1.00/01):
+ *
+ *   I2C21 (TWIM)    SDA P1.11  SCL P1.12          -> TCA9548A @ 0x70
+ *   TCA9548A RESET  P1.23 (active low)
+ *   ALRT1..ALRT4    P1.13 P1.14 P1.20 P1.21 (open drain, active low, pull-up)
+//
+// ------------------------------------------------------------------
+//  © 2026 Faizan Saleem Siddiqui. All rights reserved.
+//  Rights to this code are reserved by the author and the client.
+//  Request Full Access to Author: Faizan Saleem Siddiqui
+//  Email: faizansaleemsdq@yahoo.com
+//  (108 of 120 lines of this file are hidden by the author)
+// ------------------------------------------------------------------
+//
+		};
+	};
+};

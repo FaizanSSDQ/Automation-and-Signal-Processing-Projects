@@ -1,0 +1,12 @@
+# Multi-Battery Monitor: ESP32-C3-MINI-1 (4 MB flash)
+CONFIG_IDF_TARGET="esp32c3"
+CONFIG_ESPTOOLPY_FLASHSIZE_4MB=y
+#
+# ------------------------------------------------------------------
+#  © 2026 Faizan Saleem Siddiqui. All rights reserved.
+#  Rights to this code are reserved by the author and the client.
+#  Request Full Access to Author: Faizan Saleem Siddiqui
+#  Email: faizansaleemsdq@yahoo.com
+#  (24 of 27 lines of this file are hidden by the author)
+# ------------------------------------------------------------------
+#

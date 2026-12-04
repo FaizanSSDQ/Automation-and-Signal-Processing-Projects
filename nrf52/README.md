@@ -20,6 +20,7 @@ nrf52/<project>/
 
 | Project | Highlights | Status |
 |---|---|---|
+| [CellWatch: secure 4-battery monitor with on-device AI](cellwatch-quad-battery-monitor) | **nRF54LM20A** + 4x MAX17262 behind a TCA9548A; BLE command interface (NUS); Wi-Fi uplink to Firebase every 15 min with store-and-forward; CRACEN/KMU identity key signs a SHA-256 hash chain of all data; per-battery AI (SOC forecast, resistance, remaining life, anomaly); Wi-Fi power cut in hardware by DPPI + GRTC; 383 host checks | 🔒 Showcase · code on request |
 | [FieldPower: BLE field sensor power hub](field-sensor-power-hub) | nRF52840 + TP4586 + INA3221: two scheduled 5 V sensor ports, inrush blanking, exponential back-off, three protection layers, SoC-based load shedding, BLE GATT control; 410 host checks and a 96 h field simulator | ✅ Complete · hardware bring-up next |
 
 ### Health band showcases

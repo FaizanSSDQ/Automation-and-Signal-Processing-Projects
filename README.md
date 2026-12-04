@@ -48,6 +48,7 @@ in CI on every push.
 | [ESP32-CAM streaming server](esp32/esp32cam-streaming-server) | MJPEG video on its own server and core, login with lockout, stream token, snapshots and live camera settings | ✅ Complete |
 | [Wi-Fi waveform generator](esp32/wifi-waveform-generator) | DDS into both DACs through DMA, PolyBLEP anti-aliasing, sweeps, sync output, browser control with a preview of the real samples | ✅ Complete |
 | [Wi-Fi logic analyzer](esp32/wifi-logic-analyzer) | 8 channels at up to 2 MS/s sampled on a dedicated core, triggers with pre-trigger, UART and I2C decoding, browser viewer with VCD export | ✅ Complete |
+| [Multi-battery monitor (ESP32-C3, ESP-IDF)](esp32/multi-battery-monitor-esp32c3) | 4x MAX17262 behind a TCA9548A, NimBLE command interface, HTTPS uploads to Firebase, LAN dashboard, on-device AI per battery (forecast, resistance, remaining life, anomaly) | 🔒 Showcase · code on request |
 
 ### MATLAB (signals and systems, DSP)
 
@@ -79,7 +80,7 @@ explanations): [elementary signals](matlab/signal-basics), [Fourier series](matl
 ```
 stm32/    STM32CubeIDE projects (each with .ioc, Makefile, tests and docs)
 nrf52/    Nordic nRF52 projects on Zephyr / nRF Connect SDK
-esp32/    Arduino-core ESP32 sketches
+esp32/    ESP32 projects (Arduino core and ESP-IDF)
 matlab/   MATLAB projects: wireless PHY, wearable DSP, filters, Fourier (MATLAB + Octave)
 python/   Python simulations
 ```

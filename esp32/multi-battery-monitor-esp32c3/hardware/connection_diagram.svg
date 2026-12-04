@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 760" width="1100" height="760" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <title>Multi-Battery Monitor (ESP32-C3) connection diagram</title>
+  <defs>
+    <marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#37474f"/></marker>
+  </defs>
+  <rect width="1100" height="760" fill="#ffffff"/>
+  <text x="30" y="36" font-size="22" font-weight="700" fill="#1d2b36">Multi-Battery Monitor (ESP32-C3): connection diagram</text>
+  <text x="30" y="58" font-size="13" fill="#4a5864">Pins as in main/Kconfig.projbuild (ESP32-C3-DevKitM-1 / ESP32-C3-MINI-1). All grounds common.</text>
+
+  <!-- power -->
+  <g font-size="12">
+    <rect x="30" y="90" width="120" height="60" rx="6" fill="#eceff1" stroke="#607d8b"/>
+    <text x="90" y="114" text-anchor="middle" font-weight="700">J1 USB-C</text>
+    <text x="90" y="132" text-anchor="middle">5 V + USB data</text>
+    <rect x="190" y="90" width="150" height="60" rx="6" fill="#eceff1" stroke="#607d8b"/>
+    <text x="265" y="114" text-anchor="middle" font-weight="700">U3 AP2112K-3.3</text>
+    <text x="265" y="132" text-anchor="middle">LDO, 600 mA</text>
+    <line x1="150" y1="120" x2="190" y2="120" stroke="#c62828" stroke-width="3" marker-end="url(#a)"/>
+    <line x1="340" y1="120" x2="520" y2="120" stroke="#c62828" stroke-width="3"/>
+    <text x="430" y="112" text-anchor="middle" fill="#c62828" font-weight="700">+3V3</text>
+    <line x1="520" y1="120" x2="520" y2="180" stroke="#c62828" stroke-width="3" marker-end="url(#a)"/>
+    <polyline points="90,150 90,210 380,210" fill="none" stroke="#6a1b9a" stroke-width="2" marker-end="url(#a)"/>
+    <text x="100" y="204" fill="#6a1b9a" font-size="11">USB D-/D+ to GPIO18/19 (USB-Serial/JTAG)</text>
+  </g>
+
+  <!-- ESP32-C3 -->
+  <g font-size="12">
+    <rect x="380" y="180" width="300" height="270" rx="8" fill="#fce4ec" stroke="#ad1457" stroke-width="2"/>
+    <text x="530" y="204" text-anchor="middle" font-size="15" font-weight="700" fill="#880e4f">U1 ESP32-C3-MINI-1</text>
+    <text x="530" y="222" text-anchor="middle" fill="#880e4f">RISC-V 160 MHz, 400 KB SRAM, Wi-Fi 4 + BLE 5 (one radio)</text>
+    <g fill="#880e4f">
+      <text x="392" y="252">GPIO4   SDA</text>
+      <text x="392" y="272">GPIO5   SCL</text>
+      <text x="392" y="292">GPIO7   MUX_RESET</text>
+      <text x="392" y="320">GPIO6   ALRT (shared)</text>
+      <text x="392" y="348">GPIO10  LED</text>
+      <text x="392" y="368">GPIO9   BOOT button</text>
+      <text x="392" y="388">GPIO18/19  USB</text>
+      <text x="392" y="408">GPIO2, GPIO8: strapping, pulled up</text>
+      <text x="668" y="252" text-anchor="end">PCB antenna</text>
+      <text x="668" y="272" text-anchor="end">Wi-Fi: HTTPS to Firebase</text>
+      <text x="668" y="292" text-anchor="end">BLE: NUS commands</text>
+      <text x="668" y="312" text-anchor="end">LAN: web dashboard</text>
+      <text x="668" y="332" text-anchor="end">EN: 10 k / 1 uF RC</text>
+    </g>
+  </g>
+
+  <!-- TCA9548A -->
+  <g font-size="12">
+    <rect x="80" y="250" width="220" height="190" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+    <text x="190" y="274" text-anchor="middle" font-size="14" font-weight="700" fill="#1b5e20">U2 TCA9548A</text>
+    <text x="190" y="292" text-anchor="middle" font-size="11" fill="#1b5e20">I2C switch @ 0x70, A0-A2 = GND</text>
+    <g fill="#1b5e20" font-size="11">
+      <text x="92" y="318">SDA / SCL (4k7 to 3V3)  RESET</text>
+      <text x="92" y="342">SD0/SC0 -&gt; slot 1</text>
+      <text x="92" y="360">SD1/SC1 -&gt; slot 2</text>
+      <text x="92" y="378">SD2/SC2 -&gt; slot 3</text>
+      <text x="92" y="396">SD3/SC3 -&gt; slot 4</text>
+      <text x="92" y="420">4k7 pull-ups on each channel</text>
+    </g>
+    <line x1="380" y1="248" x2="300" y2="300" stroke="#ef6c00" stroke-width="2" marker-end="url(#a)"/>
+    <line x1="380" y1="268" x2="300" y2="310" stroke="#ef6c00" stroke-width="2" marker-end="url(#a)"/>
+    <line x1="380" y1="288" x2="300" y2="320" stroke="#2e7d32" stroke-width="2" marker-end="url(#a)"/>
+  </g>
+
+  <!-- gauges -->
+  <g font-size="11">
+    <line x1="190" y1="440" x2="190" y2="500" stroke="#ef6c00" stroke-width="3"/>
+    <line x1="120" y1="500" x2="960" y2="500" stroke="#ef6c00" stroke-width="3"/>
+    <text x="560" y="492" text-anchor="middle" fill="#ef6c00" font-size="12">four separate I2C channels (every MAX17262 is 0x36)</text>
+    <g transform="translate(100,520)">
+      <line x1="30" y1="-20" x2="30" y2="0" stroke="#ef6c00" stroke-width="2"/>
+      <rect width="200" height="150" rx="8" fill="#fffde7" stroke="#f57f17" stroke-width="2"/>
+      <text x="100" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="#e65100">U4 MAX17262 (slot 1)</text>
+      <text x="12" y="46">BATT &lt;- BAT1+ (0.1 uF)</text>
+      <text x="12" y="64">SYS  -&gt; LOAD1+</text>
+      <text x="12" y="82">internal 7 mOhm sense</text>
+      <text x="12" y="100">SDA/SCL &lt;- SD0/SC0</text>
+      <text x="12" y="118">ALRT (open drain) -&gt; shared</text>
+      <text x="12" y="136">REG 0.47 uF, TH: NTC opt.</text>
+    </g>
+    <g transform="translate(320,520)">
+      <line x1="30" y1="-20" x2="30" y2="0" stroke="#ef6c00" stroke-width="2"/>
+      <rect width="200" height="150" rx="8" fill="#fffde7" stroke="#f57f17" stroke-width="2"/>
+      <text x="100" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="#e65100">U5 MAX17262 (slot 2)</text>
+      <text x="12" y="46">BATT &lt;- BAT2+</text><text x="12" y="64">SYS -&gt; LOAD2+</text>
+      <text x="12" y="100">SDA/SCL &lt;- SD1/SC1</text><text x="12" y="118">ALRT -&gt; shared</text>
+    </g>
+    <g transform="translate(540,520)">
+      <line x1="30" y1="-20" x2="30" y2="0" stroke="#ef6c00" stroke-width="2"/>
+      <rect width="200" height="150" rx="8" fill="#fffde7" stroke="#f57f17" stroke-width="2"/>
+      <text x="100" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="#e65100">U6 MAX17262 (slot 3)</text>
+      <text x="12" y="46">BATT &lt;- BAT3+</text><text x="12" y="64">SYS -&gt; LOAD3+</text>
+      <text x="12" y="100">SDA/SCL &lt;- SD2/SC2</text><text x="12" y="118">ALRT -&gt; shared</text>
+    </g>
+    <g transform="translate(760,520)">
+      <line x1="30" y1="-20" x2="30" y2="0" stroke="#ef6c00" stroke-width="2"/>
+      <rect width="200" height="150" rx="8" fill="#fffde7" stroke="#f57f17" stroke-width="2"/>
+      <text x="100" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="#e65100">U7 MAX17262 (slot 4)</text>
+      <text x="12" y="46">BATT &lt;- BAT4+</text><text x="12" y="64">SYS -&gt; LOAD4+</text>
+      <text x="12" y="100">SDA/SCL &lt;- SD3/SC3</text><text x="12" y="118">ALRT -&gt; shared</text>
+    </g>
+    <!-- wired-OR ALRT bus -->
+    <polyline points="210,670 210,700 1000,700 1000,316 680,316" fill="none" stroke="#1565c0" stroke-width="2.5" stroke-dasharray="7 4" marker-end="url(#a)"/>
+    <line x1="430" y1="670" x2="430" y2="700" stroke="#1565c0" stroke-width="2.5" stroke-dasharray="7 4"/>
+    <line x1="650" y1="670" x2="650" y2="700" stroke="#1565c0" stroke-width="2.5" stroke-dasharray="7 4"/>
+    <line x1="870" y1="670" x2="870" y2="700" stroke="#1565c0" stroke-width="2.5" stroke-dasharray="7 4"/>
+    <text x="1010" y="460" fill="#1565c0" font-size="11" transform="rotate(90 1010 460)">wired-OR ALRT -&gt; GPIO6 (10 k pull-up)</text>
+  </g>
+  <text x="30" y="740" font-size="11" fill="#4a5864">The ESP32-C3 has few free GPIOs, so the four open-drain ALRT outputs share one line; firmware reads all four STATUS registers to find the source.</text>
+</svg>

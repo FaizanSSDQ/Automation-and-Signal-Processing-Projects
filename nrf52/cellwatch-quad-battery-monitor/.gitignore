@@ -1,0 +1,10 @@
+# build output (host tests and firmware)
+/build*/
+*.exe
+__pycache__/
+*.pyc
+
+# editors
+*.swp
+*~
+.vscode/
